@@ -1,0 +1,13 @@
+{
+  "name": "sahitya-bangla-24",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @sb24/web run dev",
+    "dev:admin": "npm --workspace @sb24/admin run dev",
+    "build:web": "npm --workspace @sb24/web run build",
+    "build:admin": "npm --workspace @sb24/admin run build"
+  }
+}
