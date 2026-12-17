@@ -1,0 +1,1 @@
+import type { Metadata } from 'next';import './globals.css';export const metadata:Metadata={title:'সাহিত্য বাংলা 24 | সম্পাদকীয় প্যানেল',robots:{index:false,follow:false}};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="bn"><body>{children}</body></html>}
