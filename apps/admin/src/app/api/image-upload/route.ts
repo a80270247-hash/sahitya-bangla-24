@@ -8,10 +8,12 @@ export async function POST(req:NextRequest){
   const sb=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{global:{headers:{Authorization:'Bearer '+token}}});
   const {data:{user}}=await sb.auth.getUser();
   if(!user)return NextResponse.json({error:'সেশন বৈধ নয়।'},{status:401});
-  const {data:profile}=await sb.from('profiles').select('is_active').eq('id',user.id).single();
+  const {data:profile}=await sb.from('profiles').select('is_active,role').eq('id',user.id).single();
   if(!profile?.is_active)return NextResponse.json({error:'আপলোডের অনুমতি নেই।'},{status:403});
+  const form=await req.formData();
+  if(form.get('purpose')==='branding'&&(user.email?.toLowerCase()!=='farukmia2709@gmail.com'||profile.role!=='super_admin'))return NextResponse.json({error:'শুধু Super Admin ব্র্যান্ডিং ছবি পরিবর্তন করতে পারবেন।'},{status:403});
   const key=process.env.IMGBB_API_KEY;
-  const form=await req.formData(),file=form.get('file'),url=form.get('url'),payload=new FormData();
+  const file=form.get('file'),url=form.get('url'),payload=new FormData();
   if(file instanceof File){
    if(file.size>8*1024*1024)return NextResponse.json({error:'ছবির সর্বোচ্চ আকার ৮ MB।'},{status:413});
    if(!['image/jpeg','image/png','image/webp'].includes(file.type))return NextResponse.json({error:'শুধু JPG, PNG অথবা WebP ছবি গ্রহণযোগ্য।'},{status:415});
