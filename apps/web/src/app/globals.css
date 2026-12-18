@@ -55,3 +55,20 @@
 /* Social icons use the supplied brand artwork without distortion */
 .socials a img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
 @media(max-width:650px){.masthead-v2{padding:9px 12px 11px;gap:9px}.brand-v2 img{width:min(270px,78%);max-height:86px;object-fit:contain}.banner-v2{height:76px;border-radius:5px}.topbar-inner{max-width:100%}.top-actions{min-width:0}.socials a{overflow:hidden;flex:0 0 23px}.staff-panel-btn{font-size:10px;letter-spacing:0}}
+
+/* English utility bar alignment and clearer clock */
+.topbar{min-height:48px}
+.topbar-inner{min-height:48px;align-items:center}
+.top-meta{align-items:center;gap:24px}
+.top-meta .top-date,.top-meta .location{font-size:12px;line-height:1.4}
+.top-meta .top-time{font-family:Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:.2px;line-height:1.2}
+.socials a img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.social-fallback{display:grid;place-items:center;width:100%;height:100%;font-family:Arial,sans-serif;font-size:16px;font-weight:800;color:#fff}
+.socials a:nth-child(2) .social-fallback{font-size:11px}
+@media(max-width:650px){
+ .topbar-inner{min-height:0;row-gap:6px;padding:8px 12px}
+ .top-meta .top-date{font-size:10px;letter-spacing:0;line-height:1.45}
+ .top-meta .top-time{font-size:15px;font-weight:700;line-height:1.35;justify-self:end}
+ .top-meta .location{font-size:10px;line-height:1.45}
+ .top-actions{align-self:center}
+}
