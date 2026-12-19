@@ -1,0 +1,64 @@
+/* ===== সাহিত্য বাংলা 24 — final polish layer (loaded after globals.css) ===== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:3px}
+::selection{background:#d7192022}
+
+/* Sticky navigation */
+.main-nav{position:sticky;top:0;z-index:30;box-shadow:0 2px 8px #00000030}
+.nav-inner>a{transition:background .15s ease}
+.nav-inner{scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+
+/* Social icons (shown only when a link is set in Super Admin settings) */
+.socials a .social-fallback{background:#1769c2;border-radius:50%}
+.socials a[aria-label="YouTube"] .social-fallback{background:#e62117}
+
+/* Headlines: tidy clamping + hover */
+.horizontal-story>div>a,.side-stories article>div>a,.popular article a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .15s ease}
+.horizontal-story>div>a:hover,.side-stories article>div>a:hover,.popular article a:hover,.breaking-v2 a:hover{color:var(--red)}
+.lead-story>img{transition:transform .6s ease}
+.lead-story:hover>img{transform:scale(1.03)}
+.side-photo img,.horizontal-story img{transition:transform .35s ease}
+.side-stories article:hover .side-photo img,.horizontal-story:hover img{transform:scale(1.06)}
+.lead-shade h1{text-wrap:balance}
+
+/* Lower sections collapse neatly when some of them are empty */
+.lower-layout{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.lower-layout:empty{display:none;padding:0}
+@media(max-width:650px){.lower-layout{grid-template-columns:1fr}.horizontal-story>div>a{font-size:13px}.horizontal-story>a{height:72px}.horizontal-story small{font-size:10px}}
+
+/* Footer */
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:12px auto 14px;max-width:760px}
+.footer-links a{color:#555;font-size:13px;font-weight:600}
+.footer-links a:hover{color:var(--red)}
+
+/* Inner pages */
+.story{transition:transform .2s ease,box-shadow .2s ease}
+.story:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000018}
+.result-note,.empty-note{color:#666;font-size:14px;margin:0 0 14px}
+.empty-note{padding:26px 0;text-align:center}
+.not-found p{font-size:16px;line-height:1.9;color:#555}
+.back-home{display:inline-block;padding:10px 20px;background:var(--red);color:#fff;border-radius:4px;font-weight:700}
+
+/* Article */
+.article-meta a{color:var(--red);font-weight:700}
+.article-body p{white-space:pre-line;overflow-wrap:anywhere}
+.share-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 6px;padding:14px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
+.share-bar span{font-weight:700;font-size:14px;color:#333}
+.share-bar a{padding:7px 15px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;transition:background .15s ease}
+.share-bar a:hover{background:var(--red)}
+.related{max-width:820px;margin:34px auto 0}
+.related h2{font-family:'Noto Serif Bengali',serif;font-size:21px;margin:0 0 14px;padding-left:12px;border-left:5px solid var(--red)}
+.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.related-card{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid #e6e6e6;border-radius:6px;background:#fff;transition:box-shadow .2s ease}
+.related-card:hover{box-shadow:0 6px 16px #00000014}
+.related-card:not(:has(img)){grid-template-columns:1fr}
+.related-card img{width:110px;height:76px;object-fit:cover;border-radius:4px}
+.related-card span{font-family:'Noto Serif Bengali',serif;font-size:14px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.related-card:hover span{color:var(--red)}
+@media(max-width:700px){.related-grid{grid-template-columns:1fr}.related-card{grid-template-columns:96px 1fr}.related-card img{width:96px;height:68px}}
+
+@media print{.topbar,.main-nav,.breaking-v2,.share-bar,.related,.article-head,.footer-v2{display:none!important}.article-page{padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
