@@ -12,8 +12,10 @@ img{max-width:100%}
 .nav-inner::-webkit-scrollbar{display:none}
 
 /* Social icons (shown only when a link is set in Super Admin settings) */
-.socials a .social-fallback{background:#1769c2;border-radius:50%}
+.socials a .social-fallback{background:#1769c2;border-radius:50%;font-size:13px}
 .socials a[aria-label="YouTube"] .social-fallback{background:#e62117}
+/* The badge carries its own colour, so a single visible link never inherits another icon's colour */
+.socials a:has(.social-fallback){background:transparent}
 
 /* Headlines: tidy clamping + hover */
 .horizontal-story>div>a,.side-stories article>div>a,.popular article a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .15s ease}
